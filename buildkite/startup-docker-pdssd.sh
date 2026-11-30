@@ -26,7 +26,8 @@ export DEBIAN_FRONTEND="noninteractive"
 ### Mount tmpfs to buildkite-agent's home.
 AGENT_HOME="/var/lib/buildkite-agent"
 mkdir -p "${AGENT_HOME}/.cache/bazel/_bazel_buildkite-agent"
-chown -R buildkite-agent:buildkite-agent "${AGENT_HOME}"
+chown buildkite-agent:buildkite-agent "${AGENT_HOME}"
+chown -R buildkite-agent:buildkite-agent "${AGENT_HOME}/.cache"
 chmod 0755 "${AGENT_HOME}"
 
 ### Get configuration parameters.
